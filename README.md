@@ -1,5 +1,7 @@
 # SEPTA Commute Planner
 
+[![Planner checks](https://github.com/kleinpanic/septa-commute-planner/actions/workflows/test.yml/badge.svg)](https://github.com/kleinpanic/septa-commute-planner/actions/workflows/test.yml)
+
 A Google-hosted planner for SEPTA Regional Rail commuters who drive to a station and walk to a calendar commitment. Compare multiple trains in Google Sheets and a separate train-options calendar; see the chosen outward/return journey in your main commute calendar.
 
 **Beta 0.1:** configuration, initialization, planning and recovery have automated tests, coverage and mutation gates. Each installation must verify its own scheduled Google execution and calendar output.
@@ -54,18 +56,22 @@ The scopes allow the script to read/update Sheets and Calendar, make provider re
 
 ## Development
 
-No third-party dependencies are needed for the Google-hosted runtime. Node is only needed for local checks and optional upload.
+No third-party dependencies are needed for the Google-hosted runtime. Node 22 or newer is only needed for local checks and optional upload.
 
 ```sh
 npm ci
 npm run test:coverage
-npm run test:mutation
 npm run test:privacy
+npm run test:mutation   # slow: roughly 2,400 mutants
 node tools/upload.cjs YOUR_SCRIPT_ID YOUR_GOOGLE_ACCOUNT
 ```
+
+CI (`.github/workflows/test.yml`) runs the coverage gate, privacy gate and `npm audit` on Node 22 and 24 for every push to `main` and every pull request. Mutation testing only runs when the workflow is started by hand from the Actions tab. The tests use invented fixtures and never call SEPTA or Google.
 
 See [TESTING.md](TESTING.md) for initialization, integration, usage, coverage, mutation and live provider checks. Public releases use `tools/publish-github.cjs` with an explicit source allowlist and fresh public history; never push a private deployment repository to a public remote.
 
 Sources: [SEPTA APIs](https://api.septa.org/), [Google triggers](https://developers.google.com/apps-script/guides/triggers/installable), [Apps Script quotas](https://developers.google.com/apps-script/guides/services/quotas), [Google Routes](https://developers.google.com/maps/documentation/routes/compute-route-over).
 
 This is an independent project, unaffiliated with SEPTA or Google.
+
+License: MIT, see [LICENSE](LICENSE).
