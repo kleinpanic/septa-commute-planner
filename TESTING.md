@@ -1,6 +1,6 @@
 # Testing the planner
 
-Run from the repository root with Node 24 or newer:
+Run from the repository root with Node 22 or newer:
 
 ```sh
 npm ci
