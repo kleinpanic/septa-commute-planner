@@ -13,7 +13,7 @@
     "test:mutation": "node tools/prepare-mutation.cjs && stryker run"
   },
   "devDependencies": {
-    "@stryker-mutator/core": "10.2.0"
+    "@stryker-mutator/core": "10.3.0"
   },
   "overrides": {
     "minimatch": "^11.0.18"
